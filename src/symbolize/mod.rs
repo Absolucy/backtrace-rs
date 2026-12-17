@@ -434,7 +434,7 @@ cfg_if::cfg_if! {
     if #[cfg(miri)] {
         mod miri;
         use miri as imp;
-    } else if #[cfg(all(windows, target_env = "msvc", not(target_vendor = "uwp")))] {
+    } else if #[cfg(all(windows, target_env = "msvc", not(any(target_vendor = "uwp", target_arch = "powerpc"))))] {
         mod dbghelp;
         use dbghelp as imp;
     } else if #[cfg(all(
